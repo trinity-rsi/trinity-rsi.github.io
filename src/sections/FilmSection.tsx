@@ -342,12 +342,12 @@ export default function FilmSection() {
                         tabIndex={0}
                         onClick={(e) => {
                           e.stopPropagation();
-                          scrollToId('problem');
+                          scrollToId('examples');
                         }}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') {
                             e.stopPropagation();
-                            scrollToId('problem');
+                            scrollToId('examples');
                           }
                         }}
                         className="absolute bottom-[7%] right-[5%] inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-[13px] font-[700] text-[#12141c] shadow-lg backdrop-blur transition-colors hover:bg-white"

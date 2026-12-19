@@ -4,8 +4,7 @@ import ScrollReveal from '@/components/reactbits/ScrollReveal/ScrollReveal';
 import RotatingText from '@/components/reactbits/RotatingText/RotatingText';
 import LazyMount from '@/components/ui/LazyMount';
 import Icon from '@/components/ui/Icon';
-import { Container, Section } from '@/components/ui/Section';
-import PairBoard from '@/components/viz/PairBoard';
+import { Section } from '@/components/ui/Section';
 import { BENCHES, domainById } from '@/data/tree';
 import { e1Frame } from '@/data/media';
 import { useTokens } from '@/theme/tokens';
@@ -30,7 +29,7 @@ function BenchTile({ id }: { id: string }) {
   );
 }
 
-/** Various tasks → shared capabilities: the task space, then pairs of tasks and the capabilities they share. */
+/** Introduce the capabilities shared across the 44 benchmarks. */
 export default function ExamplesSection() {
   const { t, theme } = useTokens();
   const wide = useMediaQuery('(min-width: 768px)');
@@ -103,10 +102,6 @@ export default function ExamplesSection() {
           </div>
         </div>
       </div>
-
-      <Container wide className="relative py-16 sm:py-20">
-        <PairBoard />
-      </Container>
     </Section>
   );
 }

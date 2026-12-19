@@ -1,16 +1,12 @@
-import ProblemSection from '../ProblemSection';
 import ExamplesSection from '../ExamplesSection';
-import TrinitySection from '../TrinitySection';
 import TreeSection from '../TreeSection';
 import WorldSection from '../WorldSection';
 
-/** the problem, the examples, the three roles, Stage 1 and Stage 2 */
+/** Shared capabilities and the first two stages. */
 export default function PartMethod() {
   return (
     <>
-      <ProblemSection />
       <ExamplesSection />
-      <TrinitySection />
       <TreeSection />
       <WorldSection />
     </>

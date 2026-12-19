@@ -26,12 +26,12 @@ export type Cue = [number, number, string, string];
 export const FILM_CUES = CUES as Cue[];
 export const cueAt = (t: number) => FILM_CUES.find((c) => t >= c[0] && t < c[1]) ?? null;
 
-/** chapters in the film's order (scene starts of promo/src/timeline.tsx, in film time), each tied to a section of the page */
-export const CHAPTERS: { t: number; title: string; section: string }[] = [
+/** Film chapters keep their original timings even when a topic has no matching page section. */
+export const CHAPTERS: { t: number; title: string; section?: string }[] = [
   { t: 0, title: 'Position', section: 'top' },
-  { t: 6.95, title: 'The problem', section: 'problem' },
+  { t: 6.95, title: 'The problem' },
   { t: 18.86, title: 'Shared capabilities', section: 'examples' },
-  { t: 33.72, title: 'The Trinity', section: 'trinity' },
+  { t: 33.72, title: 'The Trinity' },
   { t: 44.94, title: 'Stage 1 · Task tree', section: 'stage-1' },
   { t: 54.3, title: 'Stage 2 · Capability tree', section: 'stage-2' },
   { t: 66.62, title: 'Stage 3 · Harness tree', section: 'stage-3' },
