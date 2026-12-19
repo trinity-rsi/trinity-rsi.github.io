@@ -12,8 +12,6 @@ import titleCat from '@/assets/cats/titlecat.webp';
 
 export const NAV = [
   { label: 'Film', href: '#film' },
-  { label: 'Problem', href: '#problem' },
-  { label: 'Trinity', href: '#trinity' },
   { label: 'Task tree', href: '#stage-1' },
   { label: 'Capability tree', href: '#stage-2' },
   { label: 'Harness tree', href: '#stage-3' },
@@ -72,9 +70,9 @@ export default function TopNav() {
   const { t } = useTokens();
   const [hint, closeHint] = useThemeHint(theme);
   // sections without their own nav entry light up the nearest one
-  const ids = useMemo(() => ['overview', 'trinity', 'capability-tree', 'evolution', 'router', 'growth', 'results', 'real-world', 'team', 'cite'], []);
+  const ids = useMemo(() => ['film', 'stage-1', 'stage-2', 'world-creation', 'stage-3', 'router', 'results', 'real-world', 'team', 'cite'], []);
   const spied = useScrollSpy(ids);
-  const ALIAS: Record<string, string> = { trinity: 'overview', 'real-world': 'results', team: 'cite' };
+  const ALIAS: Record<string, string> = { 'world-creation': 'stage-2', 'real-world': 'results', team: 'cite' };
   const active = ALIAS[spied] ?? spied;
 
   return (

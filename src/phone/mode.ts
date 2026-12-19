@@ -41,7 +41,7 @@ export function chooseView(): View {
 export const showViewToggle = () => isNarrow() || saved() !== null;
 
 /** the sections both layouts share, in page order */
-const SECTIONS = ['film', 'problem', 'examples', 'trinity', 'stage-1', 'stage-2', 'world-creation', 'stage-3', 'router', 'results', 'real-world', 'visual-record', 'abstract', 'team', 'cite'];
+const SECTIONS = ['film', 'examples', 'stage-1', 'stage-2', 'world-creation', 'stage-3', 'router', 'results', 'real-world', 'visual-record', 'abstract', 'team', 'cite'];
 
 /** the section under the top of the screen, if any */
 export function currentSection(line = 120): string {

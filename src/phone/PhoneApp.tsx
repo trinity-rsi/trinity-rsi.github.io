@@ -3,9 +3,7 @@ import './phone.css';
 import PhoneBar from './PhoneBar';
 import PHero from './sections/PHero';
 import PFilm from './sections/PFilm';
-import PProblem from './sections/PProblem';
 import PExamples from './sections/PExamples';
-import PTrinity from './sections/PTrinity';
 import PWorlds from './sections/PWorlds';
 import PHarness from './sections/PHarness';
 import PRouter from './sections/PRouter';
@@ -30,9 +28,7 @@ export default function PhoneApp() {
       <main>
         <PHero />
         <PFilm />
-        <PProblem />
         <PExamples />
-        <PTrinity />
         <PTree />
         <PWorlds />
         <PHarness />

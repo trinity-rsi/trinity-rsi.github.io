@@ -264,7 +264,7 @@ export default function PFilm() {
                     </span>
                   </button>
                   {ended && (
-                    <button type="button" onClick={() => goTo('problem')} className="p-press absolute bottom-3.5 right-3 rounded-full bg-white/92 px-3.5 py-2 text-[13px] font-[720] text-[#12141c] shadow-lg">
+                    <button type="button" onClick={() => goTo('examples')} className="p-press absolute bottom-3.5 right-3 rounded-full bg-white/92 px-3.5 py-2 text-[13px] font-[720] text-[#12141c] shadow-lg">
                       Read on
                     </button>
                   )}
