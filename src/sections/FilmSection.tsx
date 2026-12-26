@@ -9,7 +9,7 @@ import { scrollToId, useReducedMotion } from '@/lib/hooks';
 import { ArrowDown01Icon, ClosedCaptionIcon, Download04Icon, FullScreenIcon, Minimize01Icon, PauseIcon, PlayIcon, RepeatIcon, VolumeHighIcon, VolumeMute02Icon } from '@hugeicons/core-free-icons';
 
 /**
- * The film, narrated in English, with chapters that follow the order of this page and subtitles in
+ * The film, narrated in English, with nine chapters and subtitles in
  * English and Chinese in a strip of their own under the picture, so they never cover it.
  * The video is streamed from the site (public/film); nothing is fetched until it is played.
  */
@@ -254,7 +254,7 @@ export default function FilmSection() {
             <h2 className="display-lg mt-1.5 text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02] text-ink">
               <SplitText text="The Trinity in under two minutes" tag="span" splitType="words, chars" effect="rise" delay={16} duration={0.7} textAlign="left" mask className="!block" />
             </h2>
-            <p className="mt-3 max-w-[62ch] font-serif text-[1.05rem] leading-[1.55] text-ink-2">The whole argument in the order of this page, narrated in English, with subtitles in English and Chinese.</p>
+            <p className="mt-3 max-w-[62ch] font-serif text-[1.05rem] leading-[1.55] text-ink-2">An overview of the paper, narrated in English with English and Chinese subtitles.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
@@ -336,28 +336,21 @@ export default function FilmSection() {
                         </span>
                       </span>
                     </span>
-                    {ended && (
-                      <span
-                        role="link"
-                        tabIndex={0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          scrollToId('problem');
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.stopPropagation();
-                            scrollToId('problem');
-                          }
-                        }}
-                        className="absolute bottom-[7%] right-[5%] inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-[13px] font-[700] text-[#12141c] shadow-lg backdrop-blur transition-colors hover:bg-white"
-                      >
-                        Read on <Icon icon={ArrowDown01Icon} size={16} />
-                      </span>
-                    )}
                   </motion.button>
                 )}
               </AnimatePresence>
+              {ended && (
+                <a
+                  href="#figure-5"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId('figure-5');
+                  }}
+                  className="absolute right-[5%] bottom-[7%] inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-[13px] font-[700] text-[#12141c] shadow-lg backdrop-blur transition-colors hover:bg-white"
+                >
+                  Read on <Icon icon={ArrowDown01Icon} size={16} />
+                </a>
+              )}
 
               {/* play / pause flash in the middle */}
               <AnimatePresence>

@@ -213,7 +213,7 @@ export default function PFilm() {
   return (
     <section id="film" className="scroll-mt-16 pt-14">
       <Opener kicker="The film" title="The Trinity in under two minutes" aside={<span className="tabular rounded-full bg-paper-2 px-2.5 py-1 text-[12.5px] font-[700] text-ink-2">{fmtTime(D)}</span>}>
-        <p className="p-lede">The whole argument in the order of this page, narrated in English, with subtitles in English and Chinese.</p>
+        <p className="p-lede">An overview of the paper, narrated in English with English and Chinese subtitles.</p>
       </Opener>
 
       <div className="mt-3 px-5">
@@ -264,7 +264,7 @@ export default function PFilm() {
                     </span>
                   </button>
                   {ended && (
-                    <button type="button" onClick={() => goTo('problem')} className="p-press absolute bottom-3.5 right-3 rounded-full bg-white/92 px-3.5 py-2 text-[13px] font-[720] text-[#12141c] shadow-lg">
+                    <button type="button" onClick={() => goTo('figure-5')} className="p-press absolute bottom-3.5 right-3 rounded-full bg-white/92 px-3.5 py-2 text-[13px] font-[720] text-[#12141c] shadow-lg">
                       Read on
                     </button>
                   )}

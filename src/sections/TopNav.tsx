@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import PillNav from '@/components/reactbits/PillNav/PillNav';
 import SquishSwitch from '@/components/reactbits/SquishSwitch/SquishSwitch';
 import Icon from '@/components/ui/Icon';
@@ -8,19 +8,10 @@ import { Cancel01Icon, Moon02Icon, Sun03Icon } from '@hugeicons/core-free-icons'
 import { useTheme } from '@/theme/ThemeProvider';
 import { useTokens } from '@/theme/tokens';
 import { scrollToId, useScrollSpy } from '@/lib/hooks';
+import { CHAPTERS, SECTION_IDS } from '@/data/visuals';
 import titleCat from '@/assets/cats/titlecat.webp';
 
-export const NAV = [
-  { label: 'Film', href: '#film' },
-  { label: 'Problem', href: '#problem' },
-  { label: 'Trinity', href: '#trinity' },
-  { label: 'Task tree', href: '#stage-1' },
-  { label: 'Capability tree', href: '#stage-2' },
-  { label: 'Harness tree', href: '#stage-3' },
-  { label: 'Router', href: '#router' },
-  { label: 'Results', href: '#results' },
-  { label: 'Cite', href: '#cite' },
-];
+const NAV = CHAPTERS.map(({ label, id }) => ({ label, href: `#${id}` }));
 
 const HINT_KEY = 'trinity-theme-hint-v2';
 
@@ -71,11 +62,8 @@ export default function TopNav() {
   const { theme, setTheme } = useTheme();
   const { t } = useTokens();
   const [hint, closeHint] = useThemeHint(theme);
-  // sections without their own nav entry light up the nearest one
-  const ids = useMemo(() => ['overview', 'trinity', 'capability-tree', 'evolution', 'router', 'growth', 'results', 'real-world', 'team', 'cite'], []);
-  const spied = useScrollSpy(ids);
-  const ALIAS: Record<string, string> = { trinity: 'overview', 'real-world': 'results', team: 'cite' };
-  const active = ALIAS[spied] ?? spied;
+  const spied = useScrollSpy(SECTION_IDS);
+  const active = spied === 'team' ? 'cite' : spied;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-50">
@@ -96,7 +84,7 @@ export default function TopNav() {
             surface="glass"
             highlightColor={t.accent}
             highlightTextColor="#ffffff"
-            indicator="dot"
+            indicator="pill"
             hoverEffect="fill"
             intro
           />

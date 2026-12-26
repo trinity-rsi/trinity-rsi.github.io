@@ -50,10 +50,21 @@ export default function CompareFrames({ b, hint = false }: { b: Bench; hint?: bo
       onPointerUp={() => setDrag(false)}
       onPointerCancel={() => setDrag(false)}
       role="slider"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        const values: Record<string, number> = {
+          ArrowLeft: pos - 5, ArrowDown: pos - 5, ArrowRight: pos + 5, ArrowUp: pos + 5, Home: 0, End: 100,
+        };
+        if (!Object.hasOwn(values, e.key)) return;
+        e.preventDefault();
+        touched.current = true;
+        setPos(Math.max(0, Math.min(100, values[e.key])));
+      }}
       aria-label={`${b.name}: compare H₀ and H₄`}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(pos)}
+      aria-valuetext={`H₀ ${Math.round(pos)}%, H₄ ${100 - Math.round(pos)}%`}
     >
       <img src={e1Frame(b.id, 'h4')} alt={`${b.name}: final frame, H4`} loading="lazy" className="absolute inset-0 h-full w-full object-contain" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)`, transition: drag ? 'none' : 'clip-path .5s cubic-bezier(.2,.8,.2,1)' }}>

@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Container, Section } from '@/components/ui/Section';
-import SectionHeader from '@/components/ui/SectionHeader';
+import VisualSection from '@/components/ui/VisualSection';
 import { BENCHES, DOMAINS, domainById, pathLabel, type Bench, type DomainId } from '@/data/tree';
 import CompareFrames from '@/components/viz/CompareFrames';
 
@@ -66,50 +65,46 @@ export default function VisualRecordSection() {
     ...DOMAINS.map((d) => ({ k: d.id as Filter, l: d.name })),
   ];
   return (
-    <Section id="visual-record" tone="alt" className="py-20 sm:py-28">
-      <Container wide>
-        <SectionHeader kicker="Visual record · Appendix E.1" title="H₀ and H₄ on the same configuration">
-          For every benchmark, the final frame of a failed H₀ run and of a completed H₄ run from the same start. Drag across a picture to compare.
-        </SectionHeader>
-        <div className="mt-10 flex flex-wrap gap-2">
-          {chips.map((c) => (
-            <button
-              key={c.k}
-              type="button"
-              onClick={() => {
-                setF(c.k);
-              }}
-              className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-[650] transition-colors ${f === c.k ? 'text-paper' : 'text-ink-2 hover:text-ink'}`}
-            >
-              {f === c.k && <motion.span layoutId="vr-chip" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
-              <span className="relative">{c.l}</span>
-            </button>
+    <VisualSection id="visual-record">
+      <div className="flex flex-wrap gap-2">
+        {chips.map((c) => (
+          <button
+            key={c.k}
+            type="button"
+            aria-pressed={f === c.k}
+            onClick={() => {
+              setF(c.k);
+            }}
+            className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-[650] transition-colors ${f === c.k ? 'text-paper' : 'text-ink-2 hover:text-ink'}`}
+          >
+            {f === c.k && <motion.span layoutId="vr-chip" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
+            <span className="relative">{c.l}</span>
+          </button>
+        ))}
+      </div>
+      <motion.div layout className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+        <AnimatePresence mode="popLayout">
+          {list.map((b, i) => (
+            <Card key={b.id} b={b} hint={i === 0} />
           ))}
+        </AnimatePresence>
+      </motion.div>
+      {(hidden > 0 || all) && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              if (all) document.getElementById('visual-record')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              setAll((v) => !v);
+            }}
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-rule bg-surface px-5 text-[14px] font-[700] text-ink shadow-[0_14px_30px_-22px_rgba(20,24,40,0.5)] transition-colors hover:border-rule-2"
+            aria-expanded={all}
+          >
+            {all ? 'Show fewer' : `Show all ${full.length}`}
+            {!all && <span className="tabular rounded-full bg-paper-2 px-2 py-0.5 text-[12px] font-[700] text-ink-3">+{hidden}</span>}
+          </button>
         </div>
-        <motion.div layout className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          <AnimatePresence mode="popLayout">
-            {list.map((b, i) => (
-              <Card key={b.id} b={b} hint={i === 0} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
-        {(hidden > 0 || all) && (
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                if (all) document.getElementById('visual-record')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                setAll((v) => !v);
-              }}
-              className="inline-flex h-11 items-center gap-2 rounded-full border border-rule bg-surface px-5 text-[14px] font-[700] text-ink shadow-[0_14px_30px_-22px_rgba(20,24,40,0.5)] transition-colors hover:border-rule-2"
-              aria-expanded={all}
-            >
-              {all ? 'Show fewer' : `Show all ${full.length}`}
-              {!all && <span className="tabular rounded-full bg-paper-2 px-2 py-0.5 text-[12px] font-[700] text-ink-3">+{hidden}</span>}
-            </button>
-          </div>
-        )}
-      </Container>
-    </Section>
+      )}
+    </VisualSection>
   );
 }

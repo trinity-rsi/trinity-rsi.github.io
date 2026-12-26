@@ -6,8 +6,8 @@ import { useTheme } from '@/theme/ThemeProvider';
 import Sheet from './ui/Sheet';
 import ViewToggle from '@/components/ui/ViewToggle';
 import Seg from './ui/Seg';
-import { StageMark } from './ui/Opener';
-import { P_CHAPTERS, goTo } from './chapters';
+import { CHAPTERS } from '@/data/visuals';
+import { goTo } from './chapters';
 import { switchView } from './mode';
 import titleCat from '@/assets/cats/titlecat.webp';
 
@@ -19,8 +19,8 @@ function useReading() {
     const update = () => {
       raf = 0;
       let id = '';
-      for (const c of P_CHAPTERS) {
-        const el = c.ready ? document.getElementById(c.id) : null;
+      for (const c of CHAPTERS) {
+        const el = document.getElementById(c.id);
         if (el && el.getBoundingClientRect().top <= 90) id = c.id;
       }
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -88,36 +88,23 @@ function ChapterSheet({ open, onClose, current }: { open: boolean; onClose: () =
       </div>
       <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-2" aria-label="Chapters">
         <ol>
-          {P_CHAPTERS.map((c) => {
+          {CHAPTERS.map((c) => {
             const on = c.id === current;
             return (
               <li key={c.id}>
                 <button
                   type="button"
-                  onClick={() => (c.ready ? go(c.id) : switchView('desktop', c.id))}
+                  onClick={() => go(c.id)}
                   aria-current={on ? 'true' : undefined}
                   className={`relative flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors ${on ? 'bg-accent-wash' : 'active:bg-paper-2'}`}
                 >
                   <span className={`absolute inset-y-3 left-0 w-[3px] rounded-full ${on ? 'bg-accent' : 'bg-transparent'}`} aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className={`block text-[16px] font-[720] leading-tight ${c.ready ? 'text-ink' : 'text-ink-2'}`} style={{ fontStretch: '104%' }}>
-                      {c.title}
+                    <span className="block text-[16px] font-[720] leading-tight text-ink" style={{ fontStretch: '104%' }}>
+                      {c.label}
                     </span>
                     <span className="mt-0.5 block truncate text-[13px] text-ink-3">{c.note}</span>
                   </span>
-                  {c.ready ? (
-                    c.stage && (
-                      <span className="shrink-0 origin-right scale-[0.82]">
-                        <StageMark stage={c.stage} />
-                      </span>
-                    )
-                  ) : (
-                    // not drawn for phones yet: it opens in the desktop layout
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-paper-2 px-2 py-1 text-[11.5px] font-[680] text-ink-3">
-                      <Icon icon={ComputerIcon} size={13} stroke={2} />
-                      Desktop
-                    </span>
-                  )}
                 </button>
               </li>
             );
@@ -156,7 +143,7 @@ export default function PhoneBar() {
   const { id, progress, scrolled, titled } = useReading();
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  const current = P_CHAPTERS.find((c) => c.id === id);
+  const current = CHAPTERS.find((c) => c.id === id);
   const barRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -195,7 +182,7 @@ export default function PhoneBar() {
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.18 }}
                       >
-                        {current ? current.title : 'Overview'}
+                        {current ? current.label : 'Overview'}
                       </motion.span>
                     </AnimatePresence>
                   </motion.div>

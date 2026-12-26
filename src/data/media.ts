@@ -2,6 +2,7 @@
  * Images taken from the paper, numbered as in arXiv:2610.36077 (v1):
  *   e1/<bench>-start|h0|h4  Appendix E.1, the shared start frame and the final frames of H0 and H4;
  *   e2/<node>-it<k>         Appendix E.2, the level Creator built for a node, solved in iteration k;
+ *   e2/figures/<node>       Appendix E.2, the full four-iteration records in Figures 58–68;
  *   e3/fig69..fig73         Appendix E.3, the embodied settings (faces pixelated, as in the paper);
  *   e3/<task>-trial-<k>     Figure 8, the four steps of a real-robot trial (SOON E01, CaP-X C-01);
  *   e3/frames/...           Figures 70–73 cut into their frames, to play them in order;
@@ -12,6 +13,7 @@ import type { NodeId } from './tree';
 
 const E1 = import.meta.glob<string>('../assets/paper/e1/*.webp', { eager: true, import: 'default' });
 const E2 = import.meta.glob<string>('../assets/paper/e2/*.webp', { eager: true, import: 'default' });
+const E2_FIGURES = import.meta.glob<string>('../assets/paper/e2/figures/*.jpg', { eager: true, import: 'default' });
 const E3 = import.meta.glob<string>('../assets/paper/e3/*.webp', { eager: true, import: 'default' });
 const FIG = import.meta.glob<string>('../assets/paper/fig/*.webp', { eager: true, import: 'default' });
 const FRAMES = import.meta.glob<string>('../assets/paper/e3/frames/*.webp', { eager: true, import: 'default' });
@@ -23,6 +25,7 @@ export const e1Frame = (bench: string, kind: 'start' | 'h0' | 'h4') => E1[`../as
 
 const NODE_SLUG: Record<Exclude<NodeId, 'root'>, string> = { c: 'c', cd: 'c-d', cda: 'c-d-a', ca: 'c-a', d: 'd', da: 'd-a', db: 'd-b', a: 'a', b: 'b', e: 'e', ef: 'e-f' };
 export const nodeLevel = (node: Exclude<NodeId, 'root'>, it: number) => E2[`../assets/paper/e2/${NODE_SLUG[node]}-it${it}.webp`];
+export const nodeFigure = (node: Exclude<NodeId, 'root'>) => E2_FIGURES[`../assets/paper/e2/figures/${NODE_SLUG[node]}.jpg`];
 
 export const embodied = (n: 69 | 70 | 71 | 72 | 73) => E3[`../assets/paper/e3/fig${n}.webp`];
 /** the four panels of Figure 69 */

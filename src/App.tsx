@@ -8,33 +8,18 @@ import GradualBlur from './components/reactbits/GradualBlur/GradualBlur';
 import { useTheme } from './theme/ThemeProvider';
 import { useMediaQuery, useReducedMotion } from './lib/hooks';
 
-// everything below the overview is split into three chunks that start loading right after first paint
-const loadMethod = () => import('./sections/parts/PartMethod');
-const loadIdeas = () => import('./sections/parts/PartIdeas');
-const loadClosing = () => import('./sections/parts/PartClosing');
-const PartMethod = lazy(loadMethod);
-const PartIdeas = lazy(loadIdeas);
-const PartClosing = lazy(loadClosing);
-
-const Hold = ({ h }: { h: string }) => <div style={{ minHeight: h }} aria-hidden />;
+const PartClosing = lazy(() => import('./sections/parts/PartClosing'));
 
 export default function App() {
   const { theme } = useTheme();
   const reduce = useReducedMotion();
   const phone = !useMediaQuery('(min-width: 640px)');
 
-  useEffect(() => {
-    loadMethod().then(loadIdeas).then(loadClosing);
-  }, []);
-
   // Scroll-triggered text effects measure their positions when they mount. Web fonts, images and
   // the lazy parts below change the page's layout afterwards, so re-measure whenever it settles.
   useEffect(() => {
-    let timer = 0;
-    const refresh = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => ScrollTrigger.refresh(), 180);
-    };
+    // Defer until scrolling settles so layout changes can't interrupt a chapter jump.
+    const refresh = () => ScrollTrigger.refresh(true);
     document.fonts?.ready.then(refresh);
     const ro = new ResizeObserver(refresh);
     ro.observe(document.body);
@@ -42,7 +27,6 @@ export default function App() {
     return () => {
       ro.disconnect();
       window.removeEventListener('load', refresh);
-      window.clearTimeout(timer);
     };
   }, []);
 
@@ -71,13 +55,7 @@ export default function App() {
       <main>
         <Hero />
         <FilmSection />
-        <Suspense fallback={<Hold h="300vh" />}>
-          <PartMethod />
-        </Suspense>
-        <Suspense fallback={<Hold h="400vh" />}>
-          <PartIdeas />
-        </Suspense>
-        <Suspense fallback={<Hold h="300vh" />}>
+        <Suspense fallback={<div className="min-h-[300vh]" aria-hidden />}>
           <PartClosing />
         </Suspense>
       </main>

@@ -7,7 +7,7 @@ import { BENCHES, DOMAINS, domainById, pathLabel, type DomainId } from '@/data/t
 import { e1Frame } from '@/data/media';
 import { useTokens } from '@/theme/tokens';
 import { useReducedMotion } from '@/lib/hooks';
-import { Opener } from '../ui/Opener';
+import VisualSection from '@/components/ui/VisualSection';
 
 /**
  * The visual record (Appendix E.1) on a phone: for each benchmark, the final frame of a failed H0
@@ -51,15 +51,13 @@ export default function PRecord() {
   }, [list, idx]);
 
   return (
-    <section id="visual-record" className="scroll-mt-16 pt-14">
-      <Opener kicker="Visual record" title="H₀ and H₄ from the same start">
-        <p className="p-lede">For every benchmark, the final frame of a failed H₀ run and of a completed H₄ run. Drag across the picture to compare.</p>
-      </Opener>
-      <div className="p-noscroll mt-6 flex gap-1.5 overflow-x-auto px-5 pb-1">
+    <VisualSection id="visual-record">
+      <div className="p-noscroll -mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1">
         {chips.map((c) => (
           <button
             key={c.k}
             type="button"
+            aria-pressed={f === c.k}
             onClick={() => {
               setF(c.k);
               setIdx(0);
@@ -74,7 +72,7 @@ export default function PRecord() {
         ))}
       </div>
 
-      <div className="mt-4 px-3">
+      <div className="mt-4">
         <div className="overflow-hidden rounded-[20px] border border-rule bg-surface">
           <AnimatePresence mode="popLayout" initial={false} custom={dir}>
             <motion.article
@@ -123,6 +121,6 @@ export default function PRecord() {
           </button>
         </div>
       </div>
-    </section>
+    </VisualSection>
   );
 }

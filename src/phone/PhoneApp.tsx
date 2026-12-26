@@ -3,25 +3,24 @@ import './phone.css';
 import PhoneBar from './PhoneBar';
 import PHero from './sections/PHero';
 import PFilm from './sections/PFilm';
-import PProblem from './sections/PProblem';
-import PExamples from './sections/PExamples';
-import PTrinity from './sections/PTrinity';
-import PWorlds from './sections/PWorlds';
-import PHarness from './sections/PHarness';
-import PRouter from './sections/PRouter';
-import PResults from './sections/PResults';
-import PRobots from './sections/PRobots';
+import Figure5Section from '@/sections/Figure5Section';
+import RealWorldSection from '@/sections/RealWorldSection';
+import SimulationsSection from '@/sections/SimulationsSection';
 import PRecord from './sections/PRecord';
-import PTree from './sections/PTree';
-import { PFooter, PTeam, PreviewNote } from './sections/PClosing';
+import { PFooter, PTeam } from './sections/PClosing';
 import { goTo } from './chapters';
 
 /** The phone mode: the same paper, laid out for a phone held upright. */
 export default function PhoneApp() {
-  // honour a #hash in the URL once the chapters exist
+  // Font metrics can change the height of the chapters above a deep link.
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (id) requestAnimationFrame(() => goTo(id, false));
+    if (!id) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) goTo(id, false);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   return (
@@ -30,17 +29,10 @@ export default function PhoneApp() {
       <main>
         <PHero />
         <PFilm />
-        <PProblem />
-        <PExamples />
-        <PTrinity />
-        <PTree />
-        <PWorlds />
-        <PHarness />
-        <PRouter />
-        <PResults />
-        <PRobots />
+        <Figure5Section compact />
+        <RealWorldSection />
+        <SimulationsSection />
         <PRecord />
-        <PreviewNote />
         <PTeam />
       </main>
       <PFooter />
